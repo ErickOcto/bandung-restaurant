@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bijan Restoran Nusantara Menu — Authentic Indonesian archipelago dishes from rendang to nasi tumpeng in Bandung.">
+  <title>Menu — Bijan Restoran Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Reset ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0a08;
+      color: #e8e0d4;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== Typography ===== */
+    .serif { font-family: 'Playfair Display', serif; }
+
+    /* ===== Utility ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    /* ===== Navigation ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 24px 0;
+      background: rgba(11, 10, 8, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.08);
+      transition: padding 0.4s;
+    }
+    .nav.compact { padding: 16px 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: #c9a96e; letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #a19585; transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a.active { color: #c9a96e; }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: #c9a96e; transition: width 0.3s;
+    }
+    .nav-links a:hover { color: #c9a96e; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-cta {
+      padding: 10px 28px; border: 1px solid rgba(201, 169, 110, 0.4);
+      border-radius: 2px; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #c9a96e; transition: all 0.3s;
+    }
+    .nav-cta:hover { background: #c9a96e; color: #0b0a08; }
+
+    /* ===== Page Hero ===== */
+    .page-hero {
+      position: relative; padding: 200px 0 100px; overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .page-hero-bg img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.18; transform: scale(1.1);
+    }
+    .page-hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to bottom, rgba(11,10,8,0.8) 0%, rgba(11,10,8,1) 100%);
+    }
+    .page-hero-content { position: relative; z-index: 2; text-align: center; }
+    .page-hero-label {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3em;
+      text-transform: uppercase; color: #c9a96e; margin-bottom: 20px; opacity: 0;
+    }
+    .page-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800;
+      letter-spacing: -0.02em; color: #f5efe6; margin-bottom: 20px; opacity: 0;
+    }
+    .page-hero-desc {
+      font-size: 1.05rem; line-height: 1.7; color: #8a7e6d;
+      max-width: 520px; margin: 0 auto; opacity: 0;
+    }
+
+    /* ===== Category Navigation ===== */
+    .cat-nav {
+      position: sticky; top: 72px; z-index: 50;
+      background: rgba(11, 10, 8, 0.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.06);
+      padding: 16px 0; overflow-x: auto;
+    }
+    .cat-nav-inner {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: nowrap;
+    }
+    .cat-btn {
+      padding: 8px 20px; border: 1px solid rgba(201, 169, 110, 0.1);
+      border-radius: 100px; background: transparent;
+      font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.04em; color: #8a7e6d; cursor: pointer;
+      transition: all 0.3s; white-space: nowrap;
+    }
+    .cat-btn:hover { border-color: rgba(201, 169, 110, 0.25); color: #c9a96e; }
+    .cat-btn.active {
+      background: rgba(201, 169, 110, 0.1);
+      border-color: rgba(201, 169, 110, 0.3); color: #c9a96e;
+    }
+
+    /* ===== Menu Section ===== */
+    .menu-category {
+      padding: 100px 0 60px; position: relative;
+    }
+    .menu-category:first-of-type { padding-top: 60px; }
+    .cat-header {
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 24px; margin-bottom: 60px;
+    }
+    .cat-line { height: 1px; background: rgba(201, 169, 110, 0.1); }
+    .cat-title-group { text-align: center; }
+    .cat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: #f5efe6; margin-bottom: 6px;
+    }
+    .cat-subtitle {
+      font-size: 0.78rem; color: #8a7e6d; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ===== Menu Items ===== */
+    .menu-items { display: flex; flex-direction: column; gap: 0; }
+
+    .menu-item {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 24px; align-items: center;
+      padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+      opacity: 0; transform: translateY(16px);
+      transition: background 0.3s;
+    }
+    .menu-item:first-child { border-top: 1px solid rgba(255,255,255,0.04); }
+    .menu-item:hover { background: rgba(201, 169, 110, 0.02); }
+
+    .item-info { display: flex; flex-direction: column; gap: 6px; }
+    .item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 600; color: #f5efe6;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .item-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 2px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge-spicy { background: rgba(220, 60, 60, 0.12); color: #e05555; }
+    .badge-signature { background: rgba(201, 169, 110, 0.12); color: #c9a96e; }
+    .badge-vegan { background: rgba(75, 170, 90, 0.12); color: #5cb868; }
+    .badge-new { background: rgba(100, 140, 220, 0.12); color: #7da4e0; }
+
+    .item-desc {
+      font-size: 0.88rem; line-height: 1.6; color: #7a7060; max-width: 560px;
+    }
+    .item-tags {
+      display: flex; gap: 8px; margin-top: 4px;
+    }
+    .item-tag {
+      font-size: 0.68rem; color: #5c5447; letter-spacing: 0.04em;
+    }
+    .item-tag::before { content: '·  '; }
+    .item-tag:first-child::before { content: ''; }
+
+    .item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 600; color: #c9a96e;
+      white-space: nowrap; text-align: right;
+    }
+
+    /* ===== Featured Dish (Image Card) ===== */
+    .featured-dish {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; margin: 48px 0;
+      border: 1px solid rgba(201, 169, 110, 0.08);
+      border-radius: 4px; overflow: hidden;
+      opacity: 0; transform: translateY(24px);
+    }
+    .featured-dish:nth-child(even) { direction: rtl; }
+    .featured-dish:nth-child(even) > * { direction: ltr; }
+    .featured-img {
+      width: 100%; height: 100%; min-height: 320px; object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .featured-dish:hover .featured-img { transform: scale(1.04); }
+    .featured-body {
+      padding: 48px; display: flex; flex-direction: column;
+      justify-content: center; background: rgba(255,255,255,0.015);
+    }
+    .featured-label {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #c9a96e; margin-bottom: 16px;
+    }
+    .featured-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: #f5efe6; margin-bottom: 14px;
+    }
+    .featured-desc {
+      font-size: 0.92rem; line-height: 1.7; color: #8a7e6d; margin-bottom: 24px;
+    }
+    .featured-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: #c9a96e;
+    }
+
+    /* ===== Note Card ===== */
+    .menu-note {
+      text-align: center; padding: 60px 40px;
+      margin: 40px 0; border-top: 1px solid rgba(201, 169, 110, 0.06);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.06);
+    }
+    .menu-note p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.1rem; line-height: 1.7;
+      color: #8a7e6d; max-width: 500px; margin: 0 auto;
+    }
+
+    /* ===== CTA ===== */
+    .menu-cta {
+      text-align: center; padding: 120px 0;
+    }
+    .menu-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700; color: #f5efe6; margin-bottom: 16px;
+    }
+    .menu-cta p {
+      font-size: 0.95rem; color: #8a7e6d; margin-bottom: 36px;
+    }
+    .cta-btn {
+      display: inline-block; padding: 16px 48px;
+      background: #c9a96e; color: #0b0a08;
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      border-radius: 2px; transition: all 0.4s;
+    }
+    .cta-btn:hover {
+      background: #d4b87d; transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201, 169, 110, 0.2);
+    }
+    .cta-outline {
+      display: inline-block; padding: 16px 48px; margin-left: 16px;
+      border: 1px solid rgba(201, 169, 110, 0.35); color: #c9a96e;
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      border-radius: 2px; transition: all 0.4s;
+    }
+    .cta-outline:hover { background: rgba(201, 169, 110, 0.08); }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: 48px 0; border-top: 1px solid rgba(201, 169, 110, 0.06);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #c9a96e; }
+    .footer-copy { font-size: 0.78rem; color: #5c5447; }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a { font-size: 0.78rem; color: #8a7e6d; transition: color 0.3s; }
+    .footer-links a:hover { color: #c9a96e; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .container { padding: 0 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .featured-dish, .featured-dish:nth-child(even) { grid-template-columns: 1fr; direction: ltr; }
+      .featured-body { padding: 32px; }
+      .cat-nav-inner { justify-content: flex-start; padding: 0 24px; }
+      .cat-header { grid-template-columns: 1fr; gap: 12px; }
+      .cat-line { display: none; }
+      .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+      .cta-outline { margin-left: 0; margin-top: 12px; }
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">Bijan</a>
+      <ul class="nav-links">
+        <li><a href="index.html#story">Our Story</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="index.html#ambiance">Ambiance</a></li>
+        <li><a href="index.html#visit">Visit</a></li>
+      </ul>
+      <a href="tel:+622245720107" class="nav-cta">Reserve a Table</a>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <img src="spread.png" alt="Indonesian food spread">
+      <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container page-hero-content">
+      <div class="page-hero-label">Bijan Restoran Nusantara</div>
+      <h1 class="page-hero-title">Our Menu</h1>
+      <p class="page-hero-desc">
+        A curated journey through the flavors of the Indonesian archipelago — from Sumatra to Papua, each dish tells an island story.
+      </p>
+    </div>
+  </section>
+
+  <!-- Category Navigation -->
+  <div class="cat-nav" id="cat-nav">
+    <div class="container cat-nav-inner">
+      <button class="cat-btn active" data-target="appetizers">Appetizers</button>
+      <button class="cat-btn" data-target="soups">Soups</button>
+      <button class="cat-btn" data-target="mains-meat">Meat & Poultry</button>
+      <button class="cat-btn" data-target="mains-seafood">Seafood</button>
+      <button class="cat-btn" data-target="rice-noodles">Rice & Noodles</button>
+      <button class="cat-btn" data-target="vegetables">Vegetables</button>
+      <button class="cat-btn" data-target="desserts">Desserts</button>
+      <button class="cat-btn" data-target="beverages">Beverages</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ===== APPETIZERS ===== -->
+    <section class="menu-category" id="appetizers">
+      <div class="cat-header">
+        <div class="cat-line"></div>
+        <div class="cat-title-group">
+          <h2 class="cat-title">Appetizers</h2>
+          <p class="cat-subtitle">Pembuka</p>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Lumpia Semarang <span class="item-badge badge-signature">Signature</span></div>
+            <p class="item-desc">Crispy spring rolls filled with bamboo shoots, chicken, and prawns — Central Java's most beloved snack, served with sweet chili dip.</p>
+            <div class="item-tags"><span class="item-tag">Central Java</span><span class="item-tag">Crispy</span></div>
+          </div>
+          <div class="item-price">Rp 45k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Perkedel Jagung</div>
+            <p class="item-desc">Golden corn fritters with fresh sweetcorn, scallions, and a hint of nutmeg — paired with sambal kecap.</p>
+            <div class="item-tags"><span class="item-tag">Javanese</span><span class="item-tag">Vegetarian</span></div>
+          </div>
+          <div class="item-price">Rp 35k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Sate Lilit Bali <span class="item-badge badge-spicy">Spicy</span></div>
+            <p class="item-desc">Minced fish satay wrapped around lemongrass stalks — Bali's fragrant street food, grilled over coconut charcoal.</p>
+            <div class="item-tags"><span class="item-tag">Balinese</span><span class="item-tag">Grilled</span></div>
+          </div>
+          <div class="item-price">Rp 55k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Tahu Telur Surabaya</div>
+            <p class="item-desc">Crisp tofu omelette smothered in a rich peanut-prawn sauce with petis — East Java's legendary comfort dish.</p>
+            <div class="item-tags"><span class="item-tag">East Java</span><span class="item-tag">Peanut Sauce</span></div>
+          </div>
+          <div class="item-price">Rp 40k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Otak-Otak Palembang</div>
+            <p class="item-desc">Spiced fish cake parcels wrapped in banana leaf and grilled — the smoky, silky delicacy of South Sumatra.</p>
+            <div class="item-tags"><span class="item-tag">Sumatran</span><span class="item-tag">Grilled</span></div>
+          </div>
+          <div class="item-price">Rp 42k</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOUPS ===== -->
+    <section class="menu-category" id="soups">
+      <div class="cat-header">
+        <div class="cat-line"></div>
+        <div class="cat-title-group">
+          <h2 class="cat-title">Soups</h2>
+          <p class="cat-subtitle">Sop & Kuah</p>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+
+      <!-- Featured: Soto Ayam -->
+      <div class="featured-dish">
+        <div style="overflow:hidden">
+          <img src="soto.png" alt="Soto Ayam Lamongan" class="featured-img">
+        </div>
+        <div class="featured-body">
+          <div class="featured-label">Chef's Highlight</div>
+          <h3 class="featured-name">Soto Ayam Lamongan</h3>
+          <p class="featured-desc">Our signature turmeric chicken soup with hand-pulled glass noodles, fresh bean sprouts, boiled egg, and crispy fried shallots. Served with koya powder and a squeeze of lime.</p>
+          <div class="featured-price">Rp 55k</div>
+        </div>
+      </div>
+
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Sop Buntut <span class="item-badge badge-signature">Signature</span></div>
+            <p class="item-desc">Slow-braised oxtail in a clear aromatic broth with carrots, potatoes, and fried shallots — hours of simmering love.</p>
+            <div class="item-tags"><span class="item-tag">Javanese</span><span class="item-tag">Braised</span></div>
+          </div>
+          <div class="item-price">Rp 85k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Rawon Surabaya</div>
+            <p class="item-desc">East Java's legendary black beef soup — deeply flavored with kluwek nut, topped with sambal, egg, and bean sprouts.</p>
+            <div class="item-tags"><span class="item-tag">East Java</span><span class="item-tag">Kluwek</span></div>
+          </div>
+          <div class="item-price">Rp 68k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Soto Betawi</div>
+            <p class="item-desc">Jakarta's rich coconut milk and beef broth with tender chunks, potatoes, and tomatoes — hearty island soul food.</p>
+            <div class="item-tags"><span class="item-tag">Betawi</span><span class="item-tag">Coconut Milk</span></div>
+          </div>
+          <div class="item-price">Rp 62k</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MEAT & POULTRY ===== -->
+    <section class="menu-category" id="mains-meat">
+      <div class="cat-header">
+        <div class="cat-line"></div>
+        <div class="cat-title-group">
+          <h2 class="cat-title">Meat & Poultry</h2>
+          <p class="cat-subtitle">Daging & Ayam</p>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+
+      <!-- Featured: Rendang -->
+      <div class="featured-dish">
+        <div style="overflow:hidden">
+          <img src="food.png" alt="Rendang Padang" class="featured-img">
+        </div>
+        <div class="featured-body">
+          <div class="featured-label">★ House Signature</div>
+          <h3 class="featured-name">Rendang Padang</h3>
+          <p class="featured-desc">Slow-cooked for six hours in a rich coconut and sixteen-spice gravy. The legendary dish of Minangkabau — deep, complex, and unforgettable. Served with steamed rice and sambal lado hijau.</p>
+          <div class="featured-price">Rp 88k</div>
+        </div>
+      </div>
+
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Ayam Betutu <span class="item-badge badge-spicy">Spicy</span></div>
+            <p class="item-desc">Whole chicken marinated in Balinese base genep paste, wrapped in banana leaves, and slow-roasted for 12 hours.</p>
+            <div class="item-tags"><span class="item-tag">Balinese</span><span class="item-tag">Slow Roasted</span></div>
+          </div>
+          <div class="item-price">Rp 95k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Gulai Kambing</div>
+            <p class="item-desc">Succulent lamb simmered in a fragrant Minang-style curry with turmeric leaves and coconut cream.</p>
+            <div class="item-tags"><span class="item-tag">Sumatran</span><span class="item-tag">Curry</span></div>
+          </div>
+          <div class="item-price">Rp 92k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Bebek Goreng Madura</div>
+            <p class="item-desc">Crispy fried duck, Madurese style — marinated in a blend of spices, deep-fried to golden perfection, with sambal terasi.</p>
+            <div class="item-tags"><span class="item-tag">Madurese</span><span class="item-tag">Crispy</span></div>
+          </div>
+          <div class="item-price">Rp 78k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Sate Padang <span class="item-badge badge-spicy">Spicy</span></div>
+            <p class="item-desc">Beef satay in a thick, golden turmeric-chili sauce — West Sumatra's fiery take on the classic grilled skewers.</p>
+            <div class="item-tags"><span class="item-tag">Padang</span><span class="item-tag">Grilled</span></div>
+          </div>
+          <div class="item-price">Rp 65k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Ayam Taliwang Lombok <span class="item-badge badge-spicy">Spicy</span></div>
+            <p class="item-desc">Grilled young chicken in a fiery chili-tomato sauce from Lombok — smoky, bold, and intensely savory.</p>
+            <div class="item-tags"><span class="item-tag">Lombok</span><span class="item-tag">Grilled</span></div>
+          </div>
+          <div class="item-price">Rp 72k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Gudeg Jogja</div>
+            <p class="item-desc">Young jackfruit slow-cooked in coconut milk with palm sugar, served with areh, krecek, and a boiled egg.</p>
+            <div class="item-tags"><span class="item-tag">Yogyakarta</span><span class="item-tag">Sweet & Savory</span></div>
+          </div>
+          <div class="item-price">Rp 58k</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEAFOOD ===== -->
+    <section class="menu-category" id="mains-seafood">
+      <div class="cat-header">
+        <div class="cat-line"></div>
+        <div class="cat-title-group">
+          <h2 class="cat-title">Seafood</h2>
+          <p class="cat-subtitle">Hasil Laut</p>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+
+      <!-- Featured: Ikan Bakar -->
+      <div class="featured-dish">
+        <div style="overflow:hidden">
+          <img src="seafood.png" alt="Ikan Bakar Sambal Matah" class="featured-img">
+        </div>
+        <div class="featured-body">
+          <div class="featured-label">From the Grill</div>
+          <h3 class="featured-name">Ikan Bakar Sambal Matah</h3>
+          <p class="featured-desc">Whole grilled fish basted in kecap manis, topped with Bali's raw shallot, lemongrass, and chili relish. Served on banana leaf with steamed rice.</p>
+          <div class="featured-price">Rp 95k</div>
+        </div>
+      </div>
+
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Udang Saus Padang <span class="item-badge badge-spicy">Spicy</span></div>
+            <p class="item-desc">Tiger prawns wok-tossed in a fiery Padang-style egg-chili sauce — sweet, savory, and boldly spiced.</p>
+            <div class="item-tags"><span class="item-tag">Padang</span><span class="item-tag">Wok</span></div>
+          </div>
+          <div class="item-price">Rp 110k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Cumi Hitam Manado</div>
+            <p class="item-desc">Squid sautéed in its own ink with rica-rica chili, tomato, and kemangi — Manado's bold flavors of North Sulawesi.</p>
+            <div class="item-tags"><span class="item-tag">Manado</span><span class="item-tag">Rica-Rica</span></div>
+          </div>
+          <div class="item-price">Rp 78k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Kepiting Saus Tiram</div>
+            <p class="item-desc">Whole mud crab in a rich oyster sauce — cracked, tossed, and served with garlic and scallion aromatics.</p>
+            <div class="item-tags"><span class="item-tag">Coastal</span><span class="item-tag">Seasonal</span></div>
+          </div>
+          <div class="item-price">Rp 145k</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RICE & NOODLES ===== -->
+    <section class="menu-category" id="rice-noodles">
+      <div class="cat-header">
+        <div class="cat-line"></div>
+        <div class="cat-title-group">
+          <h2 class="cat-title">Rice & Noodles</h2>
+          <p class="cat-subtitle">Nasi & Mie</p>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Nasi Tumpeng Nusantara <span class="item-badge badge-signature">Signature</span></div>
+            <p class="item-desc">The iconic yellow rice cone surrounded by a bounty of lauk pauk — rendang, ayam goreng, perkedel, sambal, and more. Serves 2–3.</p>
+            <div class="item-tags"><span class="item-tag">Ceremonial</span><span class="item-tag">Sharing</span></div>
+          </div>
+          <div class="item-price">Rp 185k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Nasi Goreng Kampung</div>
+            <p class="item-desc">Wok-fried village-style rice with terasi, kangkung, egg, chicken, and kerupuk — the taste of home.</p>
+            <div class="item-tags"><span class="item-tag">Javanese</span><span class="item-tag">Wok</span></div>
+          </div>
+          <div class="item-price">Rp 52k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Nasi Liwet Solo</div>
+            <p class="item-desc">Fragrant coconut rice cooked in banana leaf with teri, chayote, and a creamy areh coconut sauce.</p>
+            <div class="item-tags"><span class="item-tag">Solo</span><span class="item-tag">Coconut</span></div>
+          </div>
+          <div class="item-price">Rp 58k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Mie Aceh <span class="item-badge badge-spicy">Spicy</span></div>
+            <p class="item-desc">Thick yellow noodles in a bold curry broth with prawns, mutton, and Acehnese spice paste.</p>
+            <div class="item-tags"><span class="item-tag">Acehnese</span><span class="item-tag">Curry Noodle</span></div>
+          </div>
+          <div class="item-price">Rp 62k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Mie Goreng Jawa</div>
+            <p class="item-desc">Javanese stir-fried egg noodles with sweet soy, cabbage, chicken, and a fried egg on top.</p>
+            <div class="item-tags"><span class="item-tag">Javanese</span><span class="item-tag">Classic</span></div>
+          </div>
+          <div class="item-price">Rp 48k</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VEGETABLES ===== -->
+    <section class="menu-category" id="vegetables">
+      <div class="cat-header">
+        <div class="cat-line"></div>
+        <div class="cat-title-group">
+          <h2 class="cat-title">Vegetables</h2>
+          <p class="cat-subtitle">Sayuran</p>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Gado-Gado Jakarta <span class="item-badge badge-vegan">Vegan</span></div>
+            <p class="item-desc">Steamed vegetables, tofu, tempeh, and lontong dressed in our house-made peanut sauce — Jakarta's iconic salad.</p>
+            <div class="item-tags"><span class="item-tag">Betawi</span><span class="item-tag">Peanut Sauce</span></div>
+          </div>
+          <div class="item-price">Rp 45k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Urap Sayuran <span class="item-badge badge-vegan">Vegan</span></div>
+            <p class="item-desc">Blanched mixed vegetables tossed in a fresh coconut, kaffir lime, and chili dressing — light and fragrant.</p>
+            <div class="item-tags"><span class="item-tag">Javanese</span><span class="item-tag">Coconut</span></div>
+          </div>
+          <div class="item-price">Rp 38k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Sayur Lodeh</div>
+            <p class="item-desc">Mixed vegetables simmered in a gentle coconut milk broth with galangal and bay leaves.</p>
+            <div class="item-tags"><span class="item-tag">Javanese</span><span class="item-tag">Coconut Broth</span></div>
+          </div>
+          <div class="item-price">Rp 40k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Tumis Kangkung Terasi <span class="item-badge badge-spicy">Spicy</span></div>
+            <p class="item-desc">Water spinach wok-fried with shrimp paste, chili, and garlic — the essential Indonesian side dish.</p>
+            <div class="item-tags"><span class="item-tag">Classic</span><span class="item-tag">Quick Wok</span></div>
+          </div>
+          <div class="item-price">Rp 35k</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DESSERTS ===== -->
+    <section class="menu-category" id="desserts">
+      <div class="cat-header">
+        <div class="cat-line"></div>
+        <div class="cat-title-group">
+          <h2 class="cat-title">Desserts</h2>
+          <p class="cat-subtitle">Penutup</p>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+
+      <!-- Featured: Dessert -->
+      <div class="featured-dish">
+        <div style="overflow:hidden">
+          <img src="dessert.png" alt="Indonesian dessert platter" class="featured-img">
+        </div>
+        <div class="featured-body">
+          <div class="featured-label">Sweet Finish</div>
+          <h3 class="featured-name">Nusantara Dessert Platter</h3>
+          <p class="featured-desc">A curated selection of Indonesian sweets: klepon (pandan rice balls), es cendol, dadar gulung (pandan crepes), and bubur ketan hitam — a sweet journey for two.</p>
+          <div class="featured-price">Rp 75k</div>
+        </div>
+      </div>
+
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Bubur Ketan Hitam</div>
+            <p class="item-desc">Warm black rice pudding with thick coconut cream and a drizzle of palm sugar — silky, earthy, and soothing.</p>
+            <div class="item-tags"><span class="item-tag">Javanese</span><span class="item-tag">Warm</span></div>
+          </div>
+          <div class="item-price">Rp 35k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Es Cendol Bandung</div>
+            <p class="item-desc">Pandan jelly droplets in iced coconut milk with palm sugar syrup — Bandung's own refreshing icon.</p>
+            <div class="item-tags"><span class="item-tag">Bandung</span><span class="item-tag">Iced</span></div>
+          </div>
+          <div class="item-price">Rp 30k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Pisang Goreng Keju</div>
+            <p class="item-desc">Crispy fried banana fritters drizzled with condensed milk and topped with grated cheese — sweet meets savory.</p>
+            <div class="item-tags"><span class="item-tag">Street Food</span><span class="item-tag">Crispy</span></div>
+          </div>
+          <div class="item-price">Rp 32k</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BEVERAGES ===== -->
+    <section class="menu-category" id="beverages">
+      <div class="cat-header">
+        <div class="cat-line"></div>
+        <div class="cat-title-group">
+          <h2 class="cat-title">Beverages</h2>
+          <p class="cat-subtitle">Minuman</p>
+        </div>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Wedang Jahe</div>
+            <p class="item-desc">Hot ginger tea with palm sugar and a squeeze of lime — warming, soothing, and aromatic.</p>
+            <div class="item-tags"><span class="item-tag">Hot</span><span class="item-tag">Traditional</span></div>
+          </div>
+          <div class="item-price">Rp 22k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Es Teh Tarik</div>
+            <p class="item-desc">Pulled iced tea with condensed milk — frothy, sweet, and ice-cold refreshment.</p>
+            <div class="item-tags"><span class="item-tag">Iced</span><span class="item-tag">Creamy</span></div>
+          </div>
+          <div class="item-price">Rp 25k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Jamu Kunyit Asam <span class="item-badge badge-new">New</span></div>
+            <p class="item-desc">Traditional turmeric and tamarind herbal tonic — Indonesia's ancient wellness drink, served chilled.</p>
+            <div class="item-tags"><span class="item-tag">Herbal</span><span class="item-tag">Wellness</span></div>
+          </div>
+          <div class="item-price">Rp 28k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Kopi Tubruk</div>
+            <p class="item-desc">Strong Indonesian ground coffee brewed directly in the cup — bold, unfiltered, and authentic.</p>
+            <div class="item-tags"><span class="item-tag">Coffee</span><span class="item-tag">Traditional</span></div>
+          </div>
+          <div class="item-price">Rp 20k</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">Es Kelapa Muda</div>
+            <p class="item-desc">Fresh young coconut water with the tender flesh — nature's most perfect refreshment.</p>
+            <div class="item-tags"><span class="item-tag">Fresh</span><span class="item-tag">Natural</span></div>
+          </div>
+          <div class="item-price">Rp 25k</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Note -->
+    <div class="menu-note">
+      <p>All prices are in Indonesian Rupiah and inclusive of tax. Dishes may contain allergens — please inform our staff of any dietary requirements. Menu items and pricing are subject to seasonal availability.</p>
+    </div>
+
+    <!-- CTA -->
+    <section class="menu-cta">
+      <h2>Ready to Dine?</h2>
+      <p>Experience the full richness of Nusantara cuisine at Bijan.</p>
+      <a href="tel:+622245720107" class="cta-btn">Reserve a Table</a>
+      <a href="index.html" class="cta-outline">Back to Home</a>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Bijan Restoran Nusantara</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="index.html#visit">Visit</a>
+      </div>
+      <span class="footer-copy">© 2026 Bijan. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+      gsap.registerPlugin(ScrollTrigger);
+
+      // ===== Page Hero Entrance =====
+      const heroTl = gsap.timeline({ delay: 0.3 });
+      heroTl
+        .to('.page-hero-bg img', { scale: 1, duration: 1.5, ease: 'power2.out' }, 0)
+        .to('.page-hero-label', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.2)
+        .to('.page-hero-title', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.4)
+        .to('.page-hero-desc', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.6);
+
+      // ===== Nav Compact =====
+      ScrollTrigger.create({
+        start: 60,
+        onUpdate: (self) => {
+          document.getElementById('nav').classList.toggle('compact', self.scroll() > 60);
+        }
+      });
+
+      // ===== Category Nav Active State =====
+      const catBtns = document.querySelectorAll('.cat-btn');
+      const categories = document.querySelectorAll('.menu-category');
+
+      catBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (target) {
+            const offset = document.querySelector('.cat-nav').offsetHeight + 80;
+            window.scrollTo({
+              top: target.offsetTop - offset,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // Update active button on scroll
+      ScrollTrigger.create({
+        start: 0,
+        end: 'max',
+        onUpdate: () => {
+          const navH = document.querySelector('.cat-nav').offsetHeight + 100;
+          let active = null;
+          categories.forEach(cat => {
+            if (cat.getBoundingClientRect().top < navH + 50) {
+              active = cat.id;
+            }
+          });
+          if (active) {
+            catBtns.forEach(b => {
+              b.classList.toggle('active', b.dataset.target === active);
+            });
+          }
+        }
+      });
+
+      // ===== Menu Items Scroll Reveal =====
+      gsap.utils.toArray('.menu-item').forEach((item, i) => {
+        gsap.to(item, {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 90%',
+            toggleActions: 'play none none none'
+          }
+        });
+      });
+
+      // ===== Featured Dishes Reveal =====
+      gsap.utils.toArray('.featured-dish').forEach(dish => {
+        gsap.to(dish, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: dish,
+            start: 'top 85%'
+          }
+        });
+      });
+
+      // ===== Category Headers =====
+      gsap.utils.toArray('.cat-header').forEach(header => {
+        gsap.from(header.querySelectorAll('.cat-title, .cat-subtitle'), {
+          y: 20,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: header,
+            start: 'top 85%'
+          }
+        });
+        gsap.from(header.querySelectorAll('.cat-line'), {
+          scaleX: 0,
+          duration: 0.8,
+          ease: 'power2.inOut',
+          scrollTrigger: {
+            trigger: header,
+            start: 'top 85%'
+          }
+        });
+      });
+
+      // ===== CTA =====
+      gsap.from('.menu-cta > *', {
+        y: 24,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.menu-cta',
+          start: 'top 85%'
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

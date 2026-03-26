@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bijan Restoran Nusantara — Authentic Indonesian archipelago dining in the heart of Bandung. Rated 4.9★ with over 2,000 reviews.">
+  <title>Bijan Restoran Nusantara — Authentic Nusantara Dining in Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Reset ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0a08;
+      color: #e8e0d4;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== Typography ===== */
+    .serif { font-family: 'Playfair Display', serif; }
+    .text-gold { color: #c9a96e; }
+    .text-muted { color: #8a7e6d; }
+
+    /* ===== Utility ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #c9a96e;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: #c9a96e;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #f5efe6;
+      margin-bottom: 24px;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #a19585;
+      max-width: 540px;
+    }
+
+    /* ===== Preloader ===== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0b0a08;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .loader-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #c9a96e;
+      letter-spacing: 0.15em;
+      opacity: 0;
+    }
+    .loader-bar {
+      width: 120px;
+      height: 1px;
+      background: rgba(201, 169, 110, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0;
+      background: #c9a96e;
+    }
+
+    /* ===== Navigation ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 24px 0;
+      transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(11, 10, 8, 0.85);
+      backdrop-filter: blur(20px);
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(201, 169, 110, 0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #c9a96e;
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #a19585;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #c9a96e;
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: #c9a96e; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: 10px 28px;
+      border: 1px solid rgba(201, 169, 110, 0.4);
+      border-radius: 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c9a96e;
+      transition: all 0.3s;
+    }
+    .nav-cta:hover {
+      background: #c9a96e;
+      color: #0b0a08;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 100px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.15);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(11, 10, 8, 0.95) 0%,
+        rgba(11, 10, 8, 0.6) 40%,
+        rgba(11, 10, 8, 0.3) 70%,
+        rgba(11, 10, 8, 0.15) 100%
+      );
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-tagline {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #c9a96e;
+      margin-bottom: 20px;
+      opacity: 0;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #f5efe6;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+    .hero-title .line span {
+      display: inline-block;
+      transform: translateY(110%);
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #a19585;
+      max-width: 480px;
+      margin-bottom: 40px;
+      opacity: 0;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      opacity: 0;
+    }
+    .hero-stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #c9a96e;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: #8a7e6d;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8a7e6d;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: rgba(201, 169, 110, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #c9a96e;
+      animation: scrollDown 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0% { top: -50%; }
+      100% { top: 100%; }
+    }
+
+    /* ===== Story Section ===== */
+    .story {
+      padding: 160px 0;
+      position: relative;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .story-image-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .story-image-wrap::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 120px;
+      height: 120px;
+      border-top: 1px solid rgba(201, 169, 110, 0.3);
+      border-left: 1px solid rgba(201, 169, 110, 0.3);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .story-image-wrap img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      transform: scale(1.1);
+      transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .story-image-wrap:hover img {
+      transform: scale(1.02);
+    }
+    .story-image-reveal {
+      position: absolute;
+      inset: 0;
+      background: #0b0a08;
+      z-index: 1;
+    }
+    .story-text blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: #c9a96e;
+      border-left: 2px solid rgba(201, 169, 110, 0.3);
+      padding-left: 24px;
+      margin-top: 32px;
+    }
+
+    /* ===== Menu Highlights ===== */
+    .menu-section {
+      padding: 160px 0;
+      background: #0e0d0a;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, rgba(201, 169, 110, 0.2));
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .menu-header .section-label { justify-content: center; }
+    .menu-header .section-label::before { display: none; }
+    .menu-header .section-desc { margin: 0 auto; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .menu-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(201, 169, 110, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: border-color 0.4s, transform 0.4s;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    .menu-card:hover {
+      border-color: rgba(201, 169, 110, 0.2);
+      transform: translateY(-4px);
+    }
+    .menu-card-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .menu-card:hover .menu-card-img { transform: scale(1.05); }
+    .menu-card-body {
+      padding: 28px;
+    }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #f5efe6;
+      margin-bottom: 10px;
+    }
+    .menu-card-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #8a7e6d;
+      margin-bottom: 16px;
+    }
+    .menu-card-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid rgba(201, 169, 110, 0.15);
+      border-radius: 2px;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c9a96e;
+    }
+
+    /* ===== Ambiance Section ===== */
+    .ambiance {
+      padding: 160px 0 80px;
+      position: relative;
+    }
+    .ambiance-full-img {
+      width: 100%;
+      aspect-ratio: 21/9;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-top: 60px;
+      opacity: 0;
+    }
+
+    /* ===== Info / Hours Section ===== */
+    .info-section {
+      padding: 80px 0 160px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 60px;
+    }
+    .info-block {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .info-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #f5efe6;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+    }
+    .info-block p, .info-block li {
+      font-size: 0.92rem;
+      line-height: 2;
+      color: #a19585;
+    }
+    .info-block ul { list-style: none; }
+    .info-block .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+    }
+    .info-block .hours-day { color: #8a7e6d; }
+    .info-block .hours-time { color: #e8e0d4; font-weight: 500; }
+    .info-block a {
+      color: #c9a96e;
+      transition: opacity 0.3s;
+    }
+    .info-block a:hover { opacity: 0.7; }
+
+    /* ===== CTA Banner ===== */
+    .cta-section {
+      padding: 120px 0;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(201, 169, 110, 0.04), transparent);
+      position: relative;
+    }
+    .cta-section .section-title { margin-bottom: 16px; }
+    .cta-section .section-desc { margin: 0 auto 40px; text-align: center; }
+    .cta-btn {
+      display: inline-block;
+      padding: 18px 56px;
+      background: #c9a96e;
+      color: #0b0a08;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-btn:hover {
+      background: #d4b87d;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201, 169, 110, 0.2);
+    }
+    .cta-secondary {
+      display: inline-block;
+      margin-left: 20px;
+      padding: 18px 56px;
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      color: #c9a96e;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.4s;
+    }
+    .cta-secondary:hover {
+      background: rgba(201, 169, 110, 0.08);
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: 48px 0;
+      border-top: 1px solid rgba(201, 169, 110, 0.06);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #c9a96e;
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: #5c5447;
+    }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a {
+      font-size: 0.78rem;
+      color: #8a7e6d;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: #c9a96e; }
+
+    /* ===== Divider ===== */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: rgba(201, 169, 110, 0.25);
+      margin: 40px 0;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .container { padding: 0 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .story-grid { grid-template-columns: 1fr; gap: 48px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero { padding-bottom: 60px; }
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+      .cta-secondary { margin-left: 0; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader-text">BIJAN</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">Bijan</a>
+      <ul class="nav-links">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="#ambiance">Ambiance</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+      <a href="tel:+622245720107" class="nav-cta">Reserve a Table</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="hero.png" alt="Bijan Restoran Nusantara interior">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-tagline">Authentic Nusantara Dining</div>
+      <h1 class="hero-title">
+        <span class="line"><span>Bijan Restoran</span></span>
+        <span class="line"><span>Nusantara</span></span>
+      </h1>
+      <p class="hero-subtitle">
+        A culinary journey through the Indonesian archipelago — from Sumatra's fiery rendang to Java's delicate gudeg — in the heart of Bandung.
+      </p>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value">4.9★</div>
+          <div class="hero-stat-label">Google Rating</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">2,012</div>
+          <div class="hero-stat-label">Reviews</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">7AM</div>
+          <div class="hero-stat-label">Open Daily</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="story" id="story">
+    <div class="container story-grid">
+      <div class="story-image-wrap">
+        <img src="food.png" alt="Signature dish at Bijan">
+        <div class="story-image-reveal"></div>
+      </div>
+      <div class="story-text">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">A Celebration of<br>the Archipelago</h2>
+        <p class="section-desc">
+          Bijan Restoran Nusantara brings together the rich culinary heritage of Indonesia's 17,000 islands under one roof. Nestled on Jalan Jawa in the heart of Bandung, every dish tells a story — from centuries-old family recipes passed down through generations to modern interpretations that honor tradition.
+        </p>
+        <div class="divider"></div>
+        <p class="section-desc">
+          Our chefs source the finest local ingredients: fresh spices from West Java's highlands, sustainably caught seafood, and heritage rice varieties — ensuring each plate captures the authentic soul of Nusantara cuisine.
+        </p>
+        <blockquote>
+          "Where every spice whispers a story of the islands."
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Highlights -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="menu-header">
+        <div class="section-label">Signature Dishes</div>
+        <h2 class="section-title">Taste the Archipelago</h2>
+        <p class="section-desc">
+          Curated highlights from our menu, each dish crafted with heritage recipes and the finest local ingredients.
+        </p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div style="overflow:hidden">
+            <img src="food.png" alt="Rendang" class="menu-card-img">
+          </div>
+          <div class="menu-card-body">
+            <h3 class="menu-card-name">Rendang Padang</h3>
+            <p class="menu-card-desc">Slow-cooked beef in a rich coconut and spice gravy — the legendary dish of Minangkabau, served with steamed rice and sambal lado.</p>
+            <span class="menu-card-tag">Sumatran Heritage</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div style="overflow:hidden">
+            <img src="spread.png" alt="Nasi Tumpeng" class="menu-card-img">
+          </div>
+          <div class="menu-card-body">
+            <h3 class="menu-card-name">Nasi Tumpeng Nusantara</h3>
+            <p class="menu-card-desc">The ceremonial rice tower surrounded by an array of traditional accompaniments — lauk pauk from across the islands, a feast for every sense.</p>
+            <span class="menu-card-tag">Celebratory</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div style="overflow:hidden">
+            <img src="hero.png" alt="Sate & Gado-Gado" class="menu-card-img">
+          </div>
+          <div class="menu-card-body">
+            <h3 class="menu-card-name">Sate & Gado-Gado Betawi</h3>
+            <p class="menu-card-desc">Grilled satay skewers with rich peanut sauce alongside the classic vegetables-in-peanut-dressing — Jakarta street food, elevated.</p>
+            <span class="menu-card-tag">Javanese Classic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ambiance -->
+  <section class="ambiance" id="ambiance">
+    <div class="container">
+      <div class="section-label">The Space</div>
+      <h2 class="section-title">An Atmosphere<br>Like No Other</h2>
+      <p class="section-desc">
+        Warm traditional wood, soft ambient lighting, and the gentle aroma of spices create an immersive dining experience that transports you across the Indonesian archipelago.
+      </p>
+      <img src="hero.png" alt="Bijan restaurant ambiance" class="ambiance-full-img">
+    </div>
+  </section>
+
+  <!-- Info -->
+  <section class="info-section" id="visit">
+    <div class="container info-grid">
+      <div class="info-block">
+        <h3>Location</h3>
+        <p>
+          Jl. Jawa No.54<br>
+          Merdeka, Kec. Sumur Bandung<br>
+          Kota Bandung, Jawa Barat 40113<br>
+          Indonesia
+        </p>
+        <br>
+        <a href="https://www.google.com/maps/search/?api=1&query=Bijan%20Restoran%20Nusantara&query_place_id=ChIJy41e57PnaC4R394zNERkNOc" target="_blank" rel="noopener">
+          View on Google Maps →
+        </a>
+      </div>
+      <div class="info-block">
+        <h3>Opening Hours</h3>
+        <ul>
+          <li class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">7 AM – 10 PM</span></li>
+          <li class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">7 AM – 10 PM</span></li>
+          <li class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">7 AM – 10 PM</span></li>
+          <li class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">7 AM – 10 PM</span></li>
+          <li class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">7 AM – 10 PM</span></li>
+          <li class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">7 AM – 10 PM</span></li>
+          <li class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">7 AM – 10 PM</span></li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>Contact</h3>
+        <p>
+          <strong>Phone</strong><br>
+          <a href="tel:+622245720107">+62 22 4572 0107</a>
+        </p>
+        <br>
+        <p>
+          <strong>Reservations</strong><br>
+          Walk-ins welcome.<br>
+          For large parties, please call ahead.
+        </p>
+        <br>
+        <p style="color:#8a7e6d;font-size:0.82rem;">
+          Rated <span style="color:#c9a96e;font-weight:600;">4.9 ★</span> by 2,012 guests on Google
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="section-label" style="justify-content:center;">
+        <span style="display:none;">—</span>Join Us
+      </div>
+      <h2 class="section-title">Your Table Awaits</h2>
+      <p class="section-desc">
+        Experience the warmth of Nusantara hospitality and the richness of Indonesia's culinary heritage.
+      </p>
+      <a href="tel:+622245720107" class="cta-btn">Reserve Now</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Bijan%20Restoran%20Nusantara&query_place_id=ChIJy41e57PnaC4R394zNERkNOc" target="_blank" class="cta-secondary">Get Directions</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Bijan Restoran Nusantara</span>
+      <div class="footer-links">
+        <a href="#story">Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="#visit">Visit</a>
+      </div>
+      <span class="footer-copy">© 2026 Bijan. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // ===== Preloader =====
+      const loaderTl = gsap.timeline({
+        onComplete: () => {
+          document.getElementById('preloader').style.display = 'none';
+          initAnimations();
+        }
+      });
+
+      loaderTl
+        .to('.loader-text', { opacity: 1, duration: 0.6, ease: 'power2.out' })
+        .to('.loader-bar-fill', { width: '100%', duration: 1.4, ease: 'power2.inOut' }, 0.2)
+        .to('#preloader', { yPercent: -100, duration: 0.9, ease: 'power3.inOut' }, '+=0.3');
+
+      // ===== Main Animations =====
+      function initAnimations() {
+        // Hero sequence
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        heroTl
+          .to('.hero-bg img', { scale: 1, duration: 1.8, ease: 'power2.out' }, 0)
+          .to('.hero-tagline', { opacity: 1, y: 0, duration: 0.8 }, 0.3)
+          .to('.hero-title .line span', {
+            y: 0,
+            duration: 1,
+            stagger: 0.15,
+            ease: 'power4.out'
+          }, 0.5)
+          .to('.hero-subtitle', { opacity: 1, y: 0, duration: 0.8 }, 0.9)
+          .to('.hero-stats', { opacity: 1, y: 0, duration: 0.8 }, 1.1)
+          .to('.hero-scroll', { opacity: 1, duration: 0.6 }, 1.4);
+
+        // Hero parallax on scroll
+        gsap.to('.hero-bg img', {
+          yPercent: 20,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+
+        // Nav scroll effect
+        ScrollTrigger.create({
+          start: 80,
+          onUpdate: (self) => {
+            document.getElementById('nav').classList.toggle('scrolled', self.scroll() > 80);
+          }
+        });
+
+        // ===== Story Section =====
+        gsap.to('.story-image-reveal', {
+          xPercent: 100,
+          duration: 1.2,
+          ease: 'power3.inOut',
+          scrollTrigger: {
+            trigger: '.story',
+            start: 'top 70%'
+          }
+        });
+
+        gsap.to('.story-image-wrap img', {
+          scale: 1,
+          duration: 1.4,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.story',
+            start: 'top 70%'
+          }
+        });
+
+        gsap.from('.story-text > *', {
+          y: 40,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.story-text',
+            start: 'top 75%'
+          }
+        });
+
+        // ===== Menu Cards =====
+        gsap.from('.menu-header > *', {
+          y: 30,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.menu-header',
+            start: 'top 80%'
+          }
+        });
+
+        gsap.to('.menu-card', {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.menu-grid',
+            start: 'top 80%'
+          }
+        });
+
+        // ===== Ambiance =====
+        gsap.from('.ambiance .section-label, .ambiance .section-title, .ambiance .section-desc', {
+          y: 30,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.ambiance',
+            start: 'top 75%'
+          }
+        });
+
+        gsap.to('.ambiance-full-img', {
+          opacity: 1,
+          scale: 1,
+          duration: 1.2,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.ambiance-full-img',
+            start: 'top 85%'
+          }
+        });
+
+        // Parallax on ambiance image
+        gsap.to('.ambiance-full-img', {
+          yPercent: -5,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.ambiance-full-img',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+
+        // ===== Info Blocks =====
+        gsap.to('.info-block', {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.info-grid',
+            start: 'top 80%'
+          }
+        });
+
+        // ===== CTA =====
+        gsap.from('.cta-section .section-label, .cta-section .section-title, .cta-section .section-desc, .cta-btn, .cta-secondary', {
+          y: 30,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.cta-section',
+            start: 'top 80%'
+          }
+        });
+
+        // ===== Smooth anchor scrolling =====
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+              gsap.to(window, {
+                scrollTo: { y: target, offsetY: 80 },
+                duration: 1,
+                ease: 'power3.inOut'
+              });
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the best restaurants in Bandung, Indonesia. Browse ratings, hours, and locations from real Google Maps data.">
+  <title>Bandung Restaurants — Discover the Best Dining in Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-layout" id="app">
+    <!-- Sidebar: Restaurant List -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-icon">🍽️</div>
+          <h1>Bandung Eats</h1>
+        </div>
+        <p class="sidebar-subtitle">Restaurants scraped from Google Maps</p>
+      </div>
+
+      <div class="search-container">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search restaurants..." autocomplete="off">
+        </div>
+      </div>
+
+      <div class="sort-controls">
+        <button class="sort-btn active" data-sort="rating" id="sort-rating">⭐ Top Rated</button>
+        <button class="sort-btn" data-sort="reviews" id="sort-reviews">💬 Most Reviewed</button>
+        <button class="sort-btn" data-sort="name" id="sort-name">🔤 A–Z</button>
+      </div>
+
+      <div class="restaurant-list" id="restaurant-list">
+        <div class="restaurant-count" id="restaurant-count"></div>
+        <!-- Cards rendered by JS -->
+      </div>
+    </aside>
+
+    <!-- Main Content: Detail View -->
+    <main class="main-content" id="main-content">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-state-icon">🏙️</div>
+        <h2>Select a Restaurant</h2>
+        <p>Click a restaurant card on the left to see its details</p>
+      </div>
+      <div class="detail-panel" id="detail-panel" style="display:none;"></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
